@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TopicTube</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="../icons/icon32.png" alt="" width="20" height="20">
+      <span>TopicTube</span>
+    </div>
+    <label class="switch" title="Turn filtering on/off">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <div id="stats" class="stats">Open YouTube to see stats.</div>
+
+  <section>
+    <h2>Topics</h2>
+    <div id="topics"></div>
+    <button id="addTopic" class="ghost">+ Add topic</button>
+  </section>
+
+  <details>
+    <summary>Always-allowed channels</summary>
+    <p class="hint">One per line. These channels' videos are always shown.</p>
+    <textarea id="allowChannels" rows="5"></textarea>
+  </details>
+
+  <details>
+    <summary>Blocked keywords</summary>
+    <p class="hint">One per line. Hidden even if they match a topic. <code>/regex/</code> works.</p>
+    <textarea id="blockKeywords" rows="4" placeholder="reaction&#10;prank"></textarea>
+  </details>
+
+  <section class="opts">
+    <label><input type="checkbox" id="hideShorts"> Hide Shorts</label>
+    <label><input type="checkbox" id="filterSearch"> Filter search results too</label>
+    <label><input type="checkbox" id="dimInsteadOfHide"> Dim off-topic videos instead of hiding</label>
+    <label><input type="checkbox" id="guardWatchPage"> Block off-topic video pages</label>
+  </section>
+
+  <footer>
+    <button id="reset" class="ghost small">Reset to defaults</button>
+  </footer>
+
+  <template id="topicTpl">
+    <div class="topic">
+      <div class="row">
+        <input type="checkbox" class="on">
+        <input type="text" class="name" spellcheck="false">
+        <button class="edit ghost small">Keywords</button>
+        <button class="del ghost small" title="Delete topic">✕</button>
+      </div>
+      <div class="kw" hidden>
+        <p class="hint">One keyword or phrase per line. Matches whole words in title, channel and description. <code>/regex/</code> works.</p>
+        <textarea class="keywords" rows="8" spellcheck="false"></textarea>
+      </div>
+    </div>
+  </template>
+
+  <script src="../src/shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

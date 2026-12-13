@@ -1,0 +1,53 @@
+/* TopicTube — only active while <html> has .tt-on */
+
+/* Off-topic cards */
+html.tt-on:not(.tt-dimmode) .tt-hide { display: none !important; }
+html.tt-on.tt-dimmode .tt-hide { opacity: 0.12 !important; filter: grayscale(1); transition: opacity 0.15s; }
+html.tt-on.tt-dimmode .tt-hide:hover { opacity: 0.6 !important; }
+
+/* Shelves/sections left empty after filtering */
+html.tt-on:not(.tt-dimmode) ytd-rich-section-renderer:has(ytd-rich-item-renderer):not(:has(ytd-rich-item-renderer:not(.tt-hide))),
+html.tt-on:not(.tt-dimmode) ytd-shelf-renderer:has(ytd-video-renderer):not(:has(ytd-video-renderer:not(.tt-hide))) {
+  display: none !important;
+}
+
+/* In-feed ads are never on-topic */
+html.tt-on :is(ytd-ad-slot-renderer, ytd-in-feed-ad-layout-renderer, ytd-promoted-sparkles-web-renderer),
+html.tt-on ytd-rich-item-renderer:has(> #content > ytd-ad-slot-renderer) {
+  display: none !important;
+}
+
+/* Shorts */
+html.tt-noshorts :is(
+  ytd-reel-shelf-renderer,
+  ytd-rich-shelf-renderer[is-shorts],
+  ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+  grid-shelf-view-model,
+  ytm-shorts-lockup-view-model,
+  ytm-shorts-lockup-view-model-v2,
+  ytd-video-renderer:has(a[href^="/shorts/"]),
+  ytd-guide-entry-renderer:has(a[href="/shorts/"]),
+  ytd-mini-guide-entry-renderer:has(a[href="/shorts/"]),
+  ytd-guide-entry-renderer:has(a[title="Shorts"]),
+  ytd-mini-guide-entry-renderer[aria-label="Shorts"]
+) {
+  display: none !important;
+}
+
+/* Watch-page guard overlay */
+#tt-overlay {
+  position: fixed; inset: 0; z-index: 2147483647;
+  background: rgba(10, 10, 12, 0.92); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Roboto", system-ui, sans-serif; color: #f1f1f1;
+}
+#tt-overlay .tt-box { max-width: 460px; padding: 28px 32px; text-align: center; }
+#tt-overlay .tt-h { font-size: 22px; font-weight: 600; margin-bottom: 10px; }
+#tt-overlay .tt-t { font-size: 15px; opacity: 0.85; margin-bottom: 6px; }
+#tt-overlay p { font-size: 14px; opacity: 0.6; margin: 0 0 20px; }
+#tt-overlay .tt-btns { display: flex; gap: 10px; justify-content: center; }
+#tt-overlay button {
+  font: inherit; font-size: 14px; padding: 9px 18px; border-radius: 18px;
+  border: 1px solid #555; background: transparent; color: inherit; cursor: pointer;
+}
+#tt-overlay button.tt-back { background: #f1f1f1; color: #0f0f0f; border-color: #f1f1f1; }

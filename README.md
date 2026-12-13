@@ -32,7 +32,7 @@ Keywords match whole words, case-insensitively (`AI` matches "AI agents" but not
 
 1. Download or clone this repo:
    ```bash
-   git clone https://github.com/<you>/topictube.git
+   git clone https://github.com/GokulArumugam/topictube.git
    ```
 2. Load it:
    - **Chrome / Brave / Arc / Edge:** open `chrome://extensions` (`brave://extensions`, `edge://extensions`),
